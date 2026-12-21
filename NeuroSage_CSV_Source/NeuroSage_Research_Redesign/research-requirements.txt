@@ -1,0 +1,5 @@
+-r requirements.txt
+scikit-learn>=1.5,<2
+mne>=1.9
+torch>=2.5
+universal-brain @ git+https://github.com/facebookresearch/universal-brain.git@8bb91c7dfe6336eb3839436aee4568d4b9bad0ed

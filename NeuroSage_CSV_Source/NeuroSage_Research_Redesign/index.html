@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroSage • Signal atlas</title><style>/*STYLE*/</style></head>
+<body><main>
+<header><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#69ebdc"/><path fill="none" stroke="#07131e" stroke-width="3" stroke-linejoin="round" d="M4 21h7l4-11 7 21 5-16 3 6h6"/></svg>NeuroSage</div>
+<span class="badge">Research only · Non-diagnostic</span>
+<a class="hf" href="https://huggingface.co/facebook/universal-brain-base" target="_blank" rel="noopener">🤗 Hugging Face ↗</a></header>
+<nav aria-label="Workspace"><button data-page="atlas">Signal atlas</button><button data-page="pilot">Pilot results</button><button data-page="session">MindWave</button><button data-page="forecast">Forecasts</button><button data-page="methods">Methods</button></nav>
+<section id="atlas">
+<div class="eyebrow">01 &nbsp; / &nbsp; Spatial reconstruction</div>
+<h1>What can one sensor tell us?</h1>
+<p>Explore the forehead signal and the 18 sites a headset would have to estimate.</p>
+<div class="split"><div class="stage">
+<div id="scene" tabindex="0" aria-label="Brain model. Drag or use arrow keys to rotate. Use plus and minus to zoom. Select electrodes in the adjacent list."><div class="skeleton">Preparing cortical surface…</div></div>
+<div class="hud">10–20 &nbsp; / &nbsp; TEMPLATE</div><div id="tools"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button id="home">Reset</button></div>
+<div class="legend"><span class="mint">● Fp1 input</span><span class="gold">◇ Estimate target</span><span>Drag to rotate</span></div></div>
+<article><div class="eyebrow">Electrode inspector</div><div id="electrodes"></div><div id="inspect" aria-live="polite"></div></article></div>
+<div id="ladder"></div>
+</section>
+<section id="pilot" hidden></section><section id="session" hidden></section><section id="forecast" hidden></section>
+<section id="methods" hidden>
+<div class="eyebrow">05 &nbsp; / &nbsp; Field guide</div><h1>How the signals become evidence</h1>
+<article><h2>Universal Brain Model</h2><p>Banville et al. (2026) released an encoder that turns brain recordings into numerical features. Our offline experiment trains separate models to estimate missing alpha power and forecast a later signal. The pilot used logistic regression alone.</p>
+<p><a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener">Meta repository ↗</a> &nbsp; <a href="https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf" target="_blank" rel="noopener">Paper ↗</a> &nbsp; <a href="https://huggingface.co/facebook/universal-brain-base" target="_blank" rel="noopener">🤗 facebook/universal-brain-base ↗</a></p>
+<details><summary>Encoder settings and scope</summary>Official EEG processor, 200 Hz, 0.1–75 Hz passband, 50 and 60 Hz notches, robust channel scaling clipped to ±20. Each 8 s window yields 1,600 samples and 16 half-second patches per channel, with MNI305 positions in metres. The base features have width 768. Weights are CC BY-NC 4.0. For research only. No clinical decisions, personal trait inference or thought decoding.</details></article>
+<article><h2>Two ways to describe complexity</h2><p>Permutation entropy (PE) asks which sample came first in size order. For example, 2–5–9 and 4–7–12 both rise. Fuzzy entropy asks how closely short shapes match as they get longer. Multiscale analysis repeats this after averaging over different stretches of time.</p>
+<details><summary>What was actually calculated?</summary>Normalized PE uses three samples, lag one, and six possible rankings. Tied triples are excluded. A higher value means more evenly distributed rankings. Noise can also raise the value. Multiscale fuzzy entropy would require explicit scales, similarity tolerance and embedding parameters. It was not measured in this pilot.</details></article>
+<article><h2>Separate experiments</h2><p>The original 65-person pilot used Fp1 from clinical EEG. The proposed 88-person benchmark includes the frontotemporal dementia group for signal modeling. The two experiments use overlapping participants. Neither establishes headset performance.</p><a href="https://github.com/OpenNeuroDatasets/ds004504" target="_blank" rel="noopener">OpenNeuro ds004504 ↗</a></article></section>
+<footer>NeuroSage &nbsp; / &nbsp; EEG research workspace &nbsp; · &nbsp; No medical or mental-state inference</footer></main>
+<script>/*ENGINE*/</script><script>
+const DATA=/*DATA*/;
+const surface=/*MESH*/;
+/*UI*/
+</script><script>/*VIEW*/</script></body></html>
